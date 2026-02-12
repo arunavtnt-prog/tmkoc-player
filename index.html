@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TMKOC Player - The Best Episodes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color System - Vibrant, Energy-Filled */
+            --background: #0F0F1A;
+            --surface: #1A1A2E;
+            --surface-secondary: #252540;
+            --surface-tertiary: #2D2D52;
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B8;
+            --text-tertiary: #606080;
+            
+            /* Brand Colors - Inspired by TV Energy */
+            --accent-primary: #FF6B35; /* Vibrant Orange */
+            --accent-secondary: #FFD700; /* Gold */
+            --accent-tertiary: #00D9FF; /* Electric Blue */
+            
+            /* Gradient Accents */
+            --gradient-primary: linear-gradient(135deg, #FF6B35 0%, #FF8B5A 100%);
+            --gradient-secondary: linear-gradient(135deg, #FFD700 0%, #FFE033 100%);
+            --gradient-dark: linear-gradient(180deg, rgba(15,15,26,0) 0%, #0F0F1A 100%);
+            
+            --border: rgba(255,255,255,0.08);
+            --border-light: rgba(255,255,255,0.12);
+            
+            /* Spacing System */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 12px;
+            --space-lg: 16px;
+            --space-xl: 24px;
+            --space-2xl: 32px;
+            --space-3xl: 48px;
+            
+            /* Typography Scale */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            
+            --text-xs: 11px;
+            --text-sm: 13px;
+            --text-base: 15px;
+            --text-lg: 17px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 30px;
+            --text-4xl: 36px;
+            
+            /* Touch Targets */
+            --touch-sm: 44px;
+            --touch-md: 52px;
+            --touch-lg: 60px;
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(255,107,53,0.3);
+            
+            /* Animation */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile Container */
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--background);
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            padding: var(--space-md) var(--space-lg);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-lg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .icon-btn {
+            width: var(--touch-sm);
+            height: var(--touch-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-primary);
+            background: var(--surface-tertiary);
+        }
+
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--text-primary);
+        }
+
+        /* Hero Section - Continue Watching */
+        .hero {
+            padding: var(--space-xl) var(--space-lg);
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-primary);
+            border-radius: var(--radius-full);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: transform var(--transition-base);
+        }
+
+        .hero-card:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1A1A2E, #252540);
+            overflow: hidden;
+        }
+
+        .hero-thumbnail-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn-large {
+            width: 72px;
+            height: 72px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(255,107,53,0.4);
+            transition: transform var(--transition-base);
+        }
+
+        .hero-card:hover .play-btn-large {
+            transform: scale(1.1);
+        }
+
+        .play-btn-large svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+            margin-left: 4px;
+        }
+
+        .hero-info {
+            padding: var(--space-lg);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            line-height: 1.2;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-progress {
+            background: var(--surface-secondary);
+            height: 4px;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .hero-progress-bar {
+            background: var(--gradient-primary);
+            height: 100%;
+            width: 45%;
+            border-radius: var(--radius-full);
+        }
+
+        /* Just Play Button */
+        .just-play-section {
+            padding: 0 var(--space-lg) var(--space-xl);
+        }
+
+        .just-play-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--space-lg);
+            border-radius: var(--radius-xl);
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            box-shadow: var(--shadow-glow);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .just-play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255,107,53,0.5);
+        }
+
+        .just-play-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .just-play-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .just-play-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* Section Headers */
+        .section {
+            padding: 0 var(--space-lg) var(--space-xl);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-link {
+            font-size: var(--text-sm);
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Arc Cards */
+        .arc-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: var(--space-md);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .arc-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .arc-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--surface-secondary), var(--surface-tertiary));
+            overflow: hidden;
+        }
+
+        .arc-thumbnail-gradient {
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-dark);
+        }
+
+        .arc-thumbnail-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: rgba(0,0,0,0.5);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .arc-card:hover .arc-thumbnail-icon {
+            opacity: 1;
+        }
+
+        .arc-thumbnail-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .arc-badge {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            background: var(--gradient-secondary);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            color: var(--background);
+        }
+
+        .arc-info {
+            padding: var(--space-lg);
+        }
+
+        .arc-title {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            line-height: 1.3;
+        }
+
+        .arc-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .arc-progress {
+            background: var(--surface-secondary);
+            height: 3px;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .arc-progress-bar {
+            background: var(--accent-primary);
+            height: 100%;
+            width: 0%;
+            border-radius: var(--radius-full);
+            transition: width var(--transition-base);
+        }
+
+        /* Horizontal Scroll */
+        .scroll-container {
+            display: flex;
+            gap: var(--space-md);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding: var(--space-sm) var(--space-lg);
+            margin: 0 calc(-1 * var(--space-lg));
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-card {
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            width: 160px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .scroll-card:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        .scroll-thumbnail {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--surface-secondary), var(--surface-tertiary));
+            position: relative;
+        }
+
+        .scroll-info {
+            padding: var(--space-md);
+        }
+
+        .scroll-title {
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .scroll-meta {
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            padding: var(--space-xs);
+            position: relative;
+        }
+
+        .nav-item-icon {
+            width: var(--touch-sm);
+            height: var(--touch-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-tertiary);
+            transition: stroke var(--transition-fast);
+        }
+
+        .nav-item.active svg {
+            stroke: var(--accent-primary);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--accent-primary);
+            border-radius: var(--radius-full);
+        }
+
+        .nav-item-label {
+            font-size: var(--text-xs);
+            color: var(--text-tertiary);
+            font-weight: 600;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-item.active .nav-item-label {
+            color: var(--accent-primary);
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Library Page */
+        .library-page {
+            padding: var(--space-lg);
+        }
+
+        .search-bar {
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md) var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .search-bar svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-tertiary);
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            font-size: var(--text-base);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: var(--space-sm);
+            overflow-x: auto;
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-sm);
+        }
+
+        .filter-tab {
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-tab.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        .filter-tab:hover:not(.active) {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        /* Player Page */
+        .player-page {
+            background: var(--background);
+            min-height: 100vh;
+        }
+
+        .player-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            position: relative;
+        }
+
+        .player-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .player-overlay {
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            right: var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .player-back-btn {
+            width: var(--touch-sm);
+            height: var(--touch-sm);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .player-back-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+        }
+
+        .player-cast-btn {
+            width: var(--touch-sm);
+            height: var(--touch-sm);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .player-cast-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+        }
+
+        .player-info {
+            padding: var(--space-lg);
+        }
+
+        .player-title {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .player-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .player-actions {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .player-action-btn {
+            flex: 1;
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .player-action-btn:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .player-action-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+        }
+
+        .player-action-btn span {
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .episode-queue {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid var(--border);
+        }
+
+        .queue-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+        }
+
+        .queue-title {
+            font-family: var(--font-display);
+            font-size: var(--text-base);
+            font-weight: 700;
+        }
+
+        .queue-count {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .queue-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .queue-item:last-child {
+            border-bottom: none;
+        }
+
+        .queue-item:hover {
+            background: var(--surface-secondary);
+            margin: 0 calc(-1 * var(--space-md));
+            padding: var(--space-md);
+        }
+
+        .queue-number {
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--text-tertiary);
+            width: 24px;
+        }
+
+        .queue-item.active .queue-number {
+            color: var(--accent-primary);
+        }
+
+        .queue-thumb {
+            width: 80px;
+            height: 45px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .queue-info {
+            flex: 1;
+        }
+
+        .queue-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .queue-duration {
+            font-size: var(--text-xs);
+            color: var(--text-tertiary);
+        }
+
+        /* Settings Page */
+        .settings-page {
+            padding: var(--space-lg);
+        }
+
+        .settings-section {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--border);
+        }
+
+        .settings-section-title {
+            font-family: var(--font-display);
+            font-size: var(--text-base);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item-label {
+            font-size: var(--text-base);
+            font-weight: 500;
+        }
+
+        .settings-toggle {
+            width: 48px;
+            height: 28px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-full);
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .settings-toggle.active {
+            background: var(--accent-primary);
+        }
+
+        .settings-toggle::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: var(--radius-full);
+            transition: transform var(--transition-fast);
+        }
+
+        .settings-toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3xl);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent-primary);
+            border-radius: var(--radius-full);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">TMKOC Player</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="switchPage('settings')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="hero">
+                <div class="hero-label">Continue Watching</div>
+                <div class="hero-card" onclick="switchPage('player')">
+                    <div class="hero-thumbnail">
+                        <div class="hero-thumbnail-overlay">
+                            <div class="play-btn-large">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-info">
+                        <h2 class="hero-title">Daya's Cooking Disaster</h2>
+                        <div class="hero-meta">
+                            <span>Episode 247</span>
+                            <span>•</span>
+                            <span>22 min</span>
+                        </div>
+                        <div class="hero-progress">
+                            <div class="hero-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="just-play-section">
+                <button class="just-play-btn" onclick="playRandomArc()">
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Just Play
+                </button>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Now</h2>
+                    <a href="#" class="section-link">See all</a>
+                </div>
+                <div class="scroll-container">
+                    <div class="scroll-card" onclick="switchPage('player')">
+                        <div class="scroll-thumbnail"></div>
+                        <div class="scroll-info">
+                            <h3 class="scroll-title">Babuji's Secret Mission</h3>
+                            <div class="scroll-meta">15 eps • 4.8★</div>
+                        </div>
+                    </div>
+                    <div class="scroll-card" onclick="switchPage('player')">
+                        <div class="scroll-thumbnail"></div>
+                        <div class="scroll-info">
+                            <h3 class="scroll-title">Tapu Sena's Great Plan</h3>
+                            <div class="scroll-meta">12 eps • 4.9★</div>
+                        </div>
+                    </div>
+                    <div class="scroll-card" onclick="switchPage('player')">
+                        <div class="scroll-thumbnail"></div>
+                        <div class="scroll-info">
+                            <h3 class="scroll-title">Jethalal's Business Trouble</h3>
+                            <div class="scroll-meta">18 eps • 4.7★</div>
+                        </div>
+                    </div>
+                    <div class="scroll-card" onclick="switchPage('player')">
+                        <div class="scroll-thumbnail"></div>
+                        <div class="scroll-info">
+                            <h3 class="scroll-title">Gokuldham Elections</h3>
+                            <div class="scroll-meta">10 eps • 4.8★</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Top Rated</h2>
+                    <a href="#" class="section-link">See all</a>
+                </div>
+                
+                <div class="arc-card" onclick="switchPage('player')">
+                    <div class="arc-thumbnail">
+                        <div class="arc-thumbnail-gradient"></div>
+                        <div class="arc-thumbnail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <div class="arc-badge">CLASSIC</div>
+                    </div>
+                    <div class="arc-info">
+                        <h3 class="arc-title">The Surprise Anniversary Party</h3>
+                        <div class="arc-meta">
+                            <span>8 episodes</span>
+                            <span>•</span>
+                            <span>3h 15min</span>
+                            <span>•</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arc-card" onclick="switchPage('player')">
+                    <div class="arc-thumbnail">
+                        <div class="arc-thumbnail-gradient"></div>
+                        <div class="arc-thumbnail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <div class="arc-badge">EMOTIONAL</div>
+                    </div>
+                    <div class="arc-info">
+                        <h3 class="arc-title">When Everyone Almost Left Gokuldham</h3>
+                        <div class="arc-meta">
+                            <span>12 episodes</span>
+                            <span>•</span>
+                            <span>4h 30min</span>
+                            <span>•</span>
+                            <span>⭐ 4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Library Page -->
+        <div class="page" id="library-page">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">TMKOC Player</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="library-page">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Search arcs, episodes, characters...">
+                </div>
+
+                <div class="filter-tabs">
+                    <div class="filter-tab active">All</div>
+                    <div class="filter-tab">Comedy</div>
+                    <div class="filter-tab">Emotional</div>
+                    <div class="filter-tab">Holiday</div>
+                    <div class="filter-tab">Jethalal</div>
+                    <div class="filter-tab">Tapu Sena</div>
+                </div>
+
+                <div class="arc-card" onclick="switchPage('player')">
+                    <div class="arc-thumbnail">
+                        <div class="arc-thumbnail-gradient"></div>
+                        <div class="arc-thumbnail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <div class="arc-badge">TOP PICK</div>
+                    </div>
+                    <div class="arc-info">
+                        <h3 class="arc-title">Jethalal's 100th Day at Gada Electronics</h3>
+                        <div class="arc-meta">
+                            <span>6 episodes</span>
+                            <span>•</span>
+                            <span>2h 15min</span>
+                            <span>•</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arc-card" onclick="switchPage('player')">
+                    <div class="arc-thumbnail">
+                        <div class="arc-thumbnail-gradient"></div>
+                        <div class="arc-thumbnail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <div class="arc-badge">CLASSIC</div>
+                    </div>
+                    <div class="arc-info">
+                        <h3 class="arc-title">Daya's First English Speaking Attempt</h3>
+                        <div class="arc-meta">
+                            <span>5 episodes</span>
+                            <span>•</span>
+                            <span>1h 45min</span>
+                            <span>•</span>
+                            <span>⭐ 4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arc-card" onclick="switchPage('player')">
+                    <div class="arc-thumbnail">
+                        <div class="arc-thumbnail-gradient"></div>
+                        <div class="arc-thumbnail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <div class="arc-badge">HOLIDAY</div>
+                    </div>
+                    <div class="arc-info">
+                        <h3 class="arc-title">Gokuldham Diwali Celebration</h3>
+                        <div class="arc-meta">
+                            <span>8 episodes</span>
+                            <span>•</span>
+                            <span>3h 20min</span>
+                            <span>•</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Player Page -->
+        <div class="page" id="player-page">
+            <div class="player-page">
+                <div class="player-container">
+                    <div class="player-overlay">
+                        <button class="player-back-btn" onclick="switchPage('home')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"/>
+                                <polyline points="12 19 5 12 12 5"/>
+                            </svg>
+                        </button>
+                        <button class="player-cast-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+                                <line x1="2" y1="20" x2="2.01" y2="20"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <iframe class="player-iframe" 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" 
+                            allowfullscreen 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                    </iframe>
+                </div>
+
+                <div class="player-info">
+                    <h2 class="player-title">Daya's Cooking Disaster</h2>
+                    <div class="player-meta">
+                        <span>Episode 247</span>
+                        <span>•</span>
+                        <span>22 min</span>
+                        <span>•</span>
+                        <span>⭐ 4.8</span>
+                    </div>
+
+                    <div class="player-actions">
+                        <button class="player-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Watch Later</span>
+                        </button>
+                        <button class="player-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <circle cx="12" cy="12" r="1"/>
+                                <circle cx="12" cy="5" r="1"/>
+                                <circle cx="12" cy="19" r="1"/>
+                            </svg>
+                            <span>More</span>
+                        </button>
+                    </div>
+
+                    <div class="episode-queue">
+                        <div class="queue-header">
+                            <h3 class="queue-title">Up Next</h3>
+                            <span class="queue-count">8 episodes</span>
+                        </div>
+
+                        <div class="queue-item active">
+                            <div class="queue-number">247</div>
+                            <div class="queue-thumb"></div>
+                            <div class="queue-info">
+                                <h4 class="queue-title">Daya's Cooking Disaster</h4>
+                                <span class="queue-duration">22 min • Playing</span>
+                            </div>
+                        </div>
+
+                        <div class="queue-item">
+                            <div class="queue-number">248</div>
+                            <div class="queue-thumb"></div>
+                            <div class="queue-info">
+                                <h4 class="queue-title">Jethalal's New Business Idea</h4>
+                                <span class="queue-duration">20 min</span>
+                            </div>
+                        </div>
+
+                        <div class="queue-item">
+                            <div class="queue-number">249</div>
+                            <div class="queue-thumb"></div>
+                            <div class="queue-info">
+                                <h4 class="queue-title">Babuji's Health Check</h4>
+                                <span class="queue-duration">19 min</span>
+                            </div>
+                        </div>
+
+                        <div class="queue-item">
+                            <div class="queue-number">250</div>
+                            <div class="queue-thumb"></div>
+                            <div class="queue-info">
+                                <h4 class="queue-title">Tapu Sena's Secret Plan</h4>
+                                <span class="queue-duration">23 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settings-page">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">TMKOC Player</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="settings-page">
+                <div class="settings-section">
+                    <h3 class="settings-section-title">Playback</h3>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Auto-play next episode</span>
+                        <div class="settings-toggle active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Default quality</span>
+                        <span style="color: var(--text-secondary);">720p</span>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Playback speed</span>
+                        <span style="color: var(--text-secondary);">1x</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-section-title">Appearance</h3>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Dark mode</span>
+                        <div class="settings-toggle active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-section-title">Notifications</h3>
+                    <div class="settings-item">
+                        <span class="settings-item-label">New arc alerts</span>
+                        <div class="settings-toggle active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Recommendation updates</span>
+                        <div class="settings-toggle" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-section-title">About</h3>
+                    <div class="settings-item">
+                        <span class="settings-item-label">Version</span>
+                        <span style="color: var(--text-secondary);">1.0.0</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchPage('home')" data-page="home">
+                <div class="nav-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="switchPage('library')" data-page="library">
+                <div class="nav-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Library</span>
+            </button>
+            <button class="nav-item" onclick="switchPage('player')" data-page="player">
+                <div class="nav-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Player</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById(pageId + '-page').classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === pageId) {
+                    item.classList.add('active');
+                }
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        function playRandomArc() {
+            const arcs = [
+                'Babuji\'s Secret Mission',
+                'Tapu Sena\'s Great Plan',
+                'Jethalal\'s Business Trouble',
+                'Daya\'s English Speaking Attempt',
+                'The Surprise Anniversary Party'
+            ];
+            const randomArc = arcs[Math.floor(Math.random() * arcs.length)];
+            alert(`Playing: ${randomArc}`);
+            switchPage('player');
+        }
+
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
